@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cbqx35uir677n"]
+
+[ext_resource type="Script" uid="uid://8u10i0q7j7pr" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://dknhnyhiuxljf" path="res://hex_board/hex_board.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://0ulhfbn1c8nj" path="res://battle_unit/battle_unit.tscn" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://dwm6fd4r8c68q" path="res://assets/battlefield/alien_landing_zone.png" id="4_bg"]
+[ext_resource type="Texture2D" uid="uid://dgxdkh38qc22d" path="res://assets/units/alien_melee_hunter.png" id="5_enemy"]
+
+[node name="Main" type="Node2D" unique_id=424672321]
+script = ExtResource("1_h2yge")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1482837795]
+texture = ExtResource("4_bg")
+centered = false
+
+[node name="HexBoard" type="Node2D" parent="." unique_id=534010925]
+unique_name_in_owner = true
+position = Vector2(215, 115)
+script = ExtResource("1_ig7tw")
+
+[node name="BattleUnit" parent="HexBoard" unique_id=1642392910 instance=ExtResource("3_h2yge")]
+unique_name_in_owner = true
+
+[node name="EnemyUnit" parent="HexBoard" unique_id=621615287 instance=ExtResource("3_h2yge")]
+unique_name_in_owner = true
+position = Vector2(285, 160)
+unit_texture = ExtResource("5_enemy")
+team = 1
+
+[connection signal="cell_selected" from="HexBoard" to="." method="_on_hex_board_cell_selected"]
